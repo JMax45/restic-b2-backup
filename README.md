@@ -13,7 +13,7 @@ Automated encrypted backups to Backblaze B2 using [Restic](https://restic.net/),
    ```bash
    cp restic-backup.sh /usr/local/bin/restic-backup.sh
    chmod +x /usr/local/bin/restic-backup.sh
-   cp restic-b2.env /etc/restic-b2.env
+   cp restic-b2.env.example /etc/restic-b2.env
    chmod 600 /etc/restic-b2.env
    ```
 
@@ -41,7 +41,7 @@ Automated encrypted backups to Backblaze B2 using [Restic](https://restic.net/),
 
 ## Configuration
 
-All settings live in `restic-b2.env`:
+All settings live in `restic-b2.env.example` (copy to `/etc/restic-b2.env`):
 
 | Variable | Required | Description |
 |---|---|---|
@@ -65,7 +65,7 @@ Use `PRE_BACKUP_SCRIPT` and `POST_BACKUP_SCRIPT` to run custom logic around the 
 
 ### Example: Nextcloud
 
-See `nextcloud-hook.sh` — it puts Nextcloud in maintenance mode and dumps the database before the backup runs. Add this to `restic-b2.env`:
+See `nextcloud-hook.sh` — it puts Nextcloud in maintenance mode and dumps the database before the backup runs. Add this to `/etc/restic-b2.env`:
 
 ```ini
 export PRE_BACKUP_SCRIPT="/usr/local/bin/nextcloud-hook.sh"
